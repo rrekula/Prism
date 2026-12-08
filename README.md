@@ -18,14 +18,6 @@ The server identifies each participant from the encrypted context Zoom sends whe
 
 By default no screen content is kept on disk. Decoding makes a temporary image that is deleted once it has been read; if the server crashes first, a later cleanup removes it. Development tools can save more: `ZOOM_LENS_SAVE_CAPTURES=1` records the share, and some scripts run by hand write images or the model's last answer. While it runs, the server checks hourly and deletes recordings in `captures/` and images in `snapshots/` older than 24 hours by default; what those scripts write elsewhere has to be deleted by hand. See the [privacy notes](docs/privacy.md).
 
-## Where it stands
-
-On 2 December 2026 a real meeting ran end to end from a laptop behind ngrok: Zoom sent the start event, the server joined the screen-share stream, and Describe answered in about 4 seconds through ASU CreateAI. Events had stopped after 29 September because the RTMS Started and Stopped scopes were marked optional, so Zoom left them out when the app was added. The host's off switch has automated tests but hasn't been checked in a live meeting; it appears only when the original host started Prism. Prism isn't hosted yet: Azure for Students wouldn't allow a small enough server, so the host is still being chosen.
-
-Demos use an opt-in fallback that captures the display of the Mac running the server. Answers to requests say when they came from it; automatic updates don't yet.
-
-Two optional accessibility modes describe screen changes and flag or explain information shown only by color. Image checks on the server decide when to ask the model, and each update goes to everyone in the meeting who turned that mode on. Neither mode has been tested with its intended users yet ([design notes](docs/accessibility.md)).
-
 ## Run locally
 
 Requires Node.js 22.9+ on an Apple silicon Mac or x64 Linux, a configured Zoom Marketplace app, and an ASU CreateAI token or an Anthropic API key. `npm ci` downloads FFmpeg.
