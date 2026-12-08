@@ -12,7 +12,7 @@ Zoom sends a video stream through RTMS. The server keeps enough H.264 video to p
 
 The panel can describe the screen, explain it, or say what changed since your last answer, and it takes questions and follow-ups. By default each participant gets 60 requests and automatic updates per 24 hours in a meeting, and waits 5 seconds between requests.
 
-Built with **Node.js, Express, Zoom’s Apps and RTMS SDKs, ASU CreateAI or the Anthropic SDK, WebSockets, and FFmpeg**, with plain JavaScript in the panel.
+Built with **Node.js, Express, Zoom’s Apps and RTMS SDKs, ASU CreateAI, WebSockets, and FFmpeg**, with plain JavaScript in the panel.
 
 The server identifies each participant from the encrypted context Zoom sends when it loads the panel, and a reply goes only to the connection that asked. It receives screen sharing, not meeting audio, camera video, chat, or transcripts. Images and questions, plus the earlier answer when a request builds on it, go to the model provider without redaction. With an accessibility mode on, images are also sent as the screen changes. Prism doesn't notify the person presenting.
 
