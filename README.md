@@ -8,15 +8,13 @@ I'm building it for the Next Lab Zoom Fellowship at Arizona State University. Th
 
 ## From screen share to answer
 
-Zoom sends a video stream through RTMS. The server keeps enough H.264 video to produce a complete frame, then uses FFmpeg to turn it into a JPEG when it's needed. The image and your request go to a Claude vision model, through ASU CreateAI or directly to Anthropic. The answer returns over a WebSocket connection to your panel.
+Zoom streams the shared screen to the server through RTMS. When you ask, FFmpeg turns the latest frame into an image, a Claude vision model answers through ASU CreateAI, and the reply comes back over a WebSocket to your panel alone.
 
-The panel can describe the screen, explain it, or say what changed since your last answer, and it takes questions and follow-ups. By default each participant gets 60 requests and automatic updates per 24 hours in a meeting, and waits 5 seconds between requests.
+You can ask Prism to describe the screen, explain it, or say what changed, then follow up with your own questions. Each participant gets 60 requests a day per meeting, including automatic updates, 5 seconds apart.
 
-Built with **Node.js, Express, Zoom’s Apps and RTMS SDKs, ASU CreateAI, WebSockets, and FFmpeg**, with plain JavaScript in the panel.
+Built with **Node.js, Express, Zoom’s Apps and RTMS SDKs, ASU CreateAI, WebSockets, and FFmpeg**.
 
-The server identifies each participant from the encrypted context Zoom sends when it loads the panel, and a reply goes only to the connection that asked. It receives screen sharing, not meeting audio, camera video, chat, or transcripts. Images and questions, plus the earlier answer when a request builds on it, go to the model provider without redaction. With an accessibility mode on, images are also sent as the screen changes. Prism doesn't notify the person presenting.
-
-By default no screen content is kept on disk. Decoding makes a temporary image that is deleted once it has been read; if the server crashes first, a later cleanup removes it. Development tools can save more: `ZOOM_LENS_SAVE_CAPTURES=1` records the share, and some scripts run by hand write images or the model's last answer. While it runs, the server checks hourly and deletes recordings in `captures/` and images in `snapshots/` older than 24 hours by default; what those scripts write elsewhere has to be deleted by hand. See the [privacy notes](docs/privacy.md).
+Prism sees only the screen share, never audio, video, chat or transcripts. Images and questions go to the model provider without redaction, and Prism doesn't tell the presenter. Nothing is kept on disk by default; the [privacy notes](docs/privacy.md) have the details.
 
 ## Run locally
 
