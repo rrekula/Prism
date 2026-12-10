@@ -285,6 +285,14 @@ async function answerRequest({ meetingUUID, mode, question, previous, colorSafe 
 const PORT = Number(process.env.ZM_RTMS_PORT || process.env.PORT) || 8080;
 const app = express();
 
+// Hosts such as Heroku also pass on plain HTTP. Pages move to HTTPS; anything
+// else is refused, since its body has already been sent in the clear.
+app.use((req, res, next) => {
+  if (req.get("x-forwarded-proto") !== "http") return next();
+  if (req.method === "GET" || req.method === "HEAD") return res.redirect(301, `https://${req.get("host")}${req.originalUrl}`);
+  res.status(403).json({ error: "https required" });
+});
+
 // The raw body is kept because Zoom signs the exact bytes it sends.
 app.use(express.json({ verify: (req, res, buf) => { req.rawBody = buf; } }));
 

@@ -42,7 +42,11 @@ export function createRelay(httpServer, {
 }) {
   if (typeof verify !== "function") throw new Error("createRelay needs a verify function");
 
-  const wss = new WebSocketServer({ server: httpServer, path: "/ws" });
+  const wss = new WebSocketServer({
+    server: httpServer,
+    path: "/ws",
+    verifyClient: ({ req }) => req.headers["x-forwarded-proto"] !== "http",
+  });
 
   const sessions = new Map(); // sessionId -> session
   const byParticipant = new Map(); // "meeting|participant" -> Set<sessionId>

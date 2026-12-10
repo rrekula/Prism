@@ -6,7 +6,7 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node --env-file-if-exists=.env src/index.js",
-    "test": "node test/test-trust.js && node test/test-isolation.js && node test/test-ratelimit.js && node test/test-change.js && node test/test-colors.js && node test/test-watch.js && node test/test-retention.js && node test/test-host.js && node test/test-scopes.js && node test/test-logs.js && node test/test-model.js"
+    "test": "node test/test-trust.js && node test/test-isolation.js && node test/test-ratelimit.js && node test/test-change.js && node test/test-colors.js && node test/test-watch.js && node test/test-retention.js && node test/test-host.js && node test/test-scopes.js && node test/test-logs.js && node test/test-model.js && node test/test-https.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.123.0",
