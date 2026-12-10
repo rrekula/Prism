@@ -43,13 +43,22 @@ Fill in `.env`, then run `npm start`. The server listens on port 8080. Zoom also
 
 The tests cover identity checks, webhook signatures, privacy between participants, rate limits, and accessibility triggers. They don't call a real model or measure how accurate the answers are.
 
+## Project layout
+
+| Folder | Contents |
+|---|---|
+| `src/` | Server, Zoom stream handling, and model requests |
+| `public/` | The panel shown inside Zoom |
+| `site/` | Project website and demo |
+| `scripts/` | Development tools |
+| `test/` | Automated tests |
+
 ## Documentation
 
-- [Full guide](GUIDE.md)
 - [Accessibility](docs/accessibility.md)
-- [Live meeting checklist](docs/live-test.md)
+- [Privacy](docs/privacy.md)
+- [Deployment](docs/deploy.md)
 - [Panel protocol](docs/protocol.md)
-- [Marketplace notes](docs/marketplace.md)
 
 [Privacy Policy](https://prismforzoom.vercel.app/privacy.html) · [Terms](https://prismforzoom.vercel.app/terms.html) · [Support](https://prismforzoom.vercel.app/support.html)
 

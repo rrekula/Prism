@@ -1,8 +1,7 @@
 # Prism privacy model
 
 This document records what Prism guarantees, how each guarantee is
-enforced, and what it does not guarantee. It is written to be the starting
-point for a privacy or ethics review rather than a summary produced after one.
+enforced, and what it does not guarantee.
 
 Where a guarantee is enforced by code, the file and function are named, so a
 reviewer can check the claim rather than take it on trust. Where something is
@@ -43,9 +42,7 @@ created, so it leaves nothing on disk.
 
 Only the screen share is received. The RTMS SDK subscribes to each media type
 a handler is registered for, and `index.js` registers one for the screen share
-alone, so Zoom sends no audio, camera video, chat or transcript. Until October
-2026 handlers for audio and transcripts were registered, so both were received
-and discarded. Participant names are not logged, and session updates are
+alone, so Zoom sends no audio, camera video, chat or transcript. Participant names are not logged, and session updates are
 logged by operation only, since their details include names.
 
 ## What is guaranteed
@@ -154,8 +151,8 @@ version control and stored in plain form. If the project folder is in a synced
 location, such as a Desktop synced to iCloud, they are uploaded with it.
 
 **Retention is by age, not by meeting.** `retention.js` deletes saved
-recordings and snapshots after 24 hours by default, and stray decode images
-after ten minutes, when the server starts and every hour after. A recording
+recordings and snapshots after 24 hours by default, checking at startup and
+every hour. Decode images left by a crash are gone within ten minutes. A recording
 can therefore outlive its meeting by up to a day. On the hosted service the
 saving setting is off, so there is nothing to delete.
 
@@ -168,32 +165,12 @@ shared screen had been read, even if that became desirable.
 state something confidently that is not there. Nothing in the interface
 currently signals this to the person reading the answer.
 
-## Conditions that apply only during development
+**How long CreateAI keeps requests is not documented.** Prism stores nothing
+there itself, but it can't state how long the provider holds an image or a
+question.
 
-These are not part of the design and must change before anyone outside the
-project uses the application.
+## Development settings
 
-- The backend has run on a personal laptop, reachable through an ngrok tunnel.
-  `render.yaml` and `docs/deploy.md` move it to a hosted server; anyone with
-  either address can reach the panel and open a connection, though not make a
-  request without a ticket.
-- The CreateAI project, and so its token and monthly budget, belongs to the
-  developer's ASU account rather than to a team. CreateAI's documentation
-  doesn't say how long it keeps requests; that needs asking before launch.
-- Saving captured screen video (`ZOOM_LENS_SAVE_CAPTURES=1`) exists so decoding
-  and change detection can be tested against a real recording. It is off by
-  default and should stay off in any real meeting.
-
-## Open questions for review
-
-1. Is the presenter's lack of notification acceptable, given that they have
-   already shared the screen with everyone in the meeting?
-2. Does sending screen content to a third-party model provider require consent
-   from the presenter, the meeting host, or neither?
-3. Does this require institutional review at all, given that it processes
-   content belonging to people who are not the user of the application?
-4. The host can now turn Prism off for a meeting, and participants are
-   told when they do. Should it be off by default until the host allows it?
-
-Questions 1 and 2 are the ones that determine whether the design stands as it
-is. The rest follow from them.
+`ZOOM_LENS_SAVE_CAPTURES=1` saves screen-share video so that decoding and change
+detection can be tested against a real recording. It is off by default and
+should stay off in any real meeting.

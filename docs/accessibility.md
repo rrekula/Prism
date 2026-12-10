@@ -122,12 +122,6 @@ emoji-like spots of every hue in between, while a black and white slide, a
 blue and orange chart, window buttons, a single red and green dot, and a Dock
 of red and green app icons are not.
 
-Replaying 137 frames from the development recordings (one every four seconds)
-through the analysis before and after the hue split and the edge rule: before,
-no frame was flagged, but several of those desktop screens were seen as a
-single color, which is how the Office Snack Poll with emoji was missed. After,
-one frame is flagged, red and yellow site icons in a browser's tab bar.
-
 On the demo dashboard (`demo/color-dashboard.html`, rendered at 1280x720) the
 analysis finds green, red and amber, each over 4% of the screen, and flags
 green and red for deuteranopia.
@@ -140,10 +134,6 @@ developer's desktop switching between windows with no color-coded content:
 |---|---|---|---|
 | 5.6 minutes | 168 | 22 | 0 |
 | 40 minutes | 1201 | 122 | 0 |
-
-Before the size bar for window buttons was added, Color Assist would have
-passed 37 of those changes to the model. The ones looked at were set off by
-window buttons and tab icons.
 
 These recordings have no labels, so they show how often each step fires, not
 whether each firing was right. Next to measure, on recordings of real
