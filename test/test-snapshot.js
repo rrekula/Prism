@@ -4,12 +4,12 @@
 // way it arrives from a live meeting, then asks for an image at several points
 // and decodes each one.
 //
-//   node test-snapshot.js [captures/something.h264]
+//   node test/test-snapshot.js [captures/something.h264]
 
 import fs from "fs";
 import path from "path";
-import { createFrameBuffer } from "./framebuffer.js";
-import { decodeToJpeg } from "./decode.js";
+import { createFrameBuffer } from "../src/framebuffer.js";
+import { decodeToJpeg } from "../src/decode.js";
 
 const CAPTURE_DIR = "captures";
 const OUT_DIR = "snapshots";

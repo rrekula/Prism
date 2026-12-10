@@ -1,18 +1,18 @@
 // Runs the panel's prompts against a saved snapshot from the command line.
 //
 // Usage:
-//   node describe.js                              # describe newest snapshot
-//   node describe.js explain                      # explain newest snapshot
-//   node describe.js followup "why two axes?"     # ask about the last answer
-//   node describe.js describe snapshots/x.jpg     # a specific image
+//   node scripts/describe.js                              # describe newest snapshot
+//   node scripts/describe.js explain                      # explain newest snapshot
+//   node scripts/describe.js followup "why two axes?"     # ask about the last answer
+//   node scripts/describe.js describe snapshots/x.jpg     # a specific image
 //
 // Needs VISION_MODEL and CREATEAI_API_KEY or ANTHROPIC_API_KEY, from the
-// environment or with: node --env-file=.env describe.js
+// environment or with: node --env-file=.env scripts/describe.js
 
 import fs from "fs";
 import path from "path";
-import { PROMPTS, EFFORT } from "./answer.js";
-import { complete, explainFailure, provider } from "./model.js";
+import { PROMPTS, EFFORT } from "../src/answer.js";
+import { complete, explainFailure, provider } from "../src/model.js";
 
 const SNAPSHOT_DIR = "snapshots";
 const MEMORY_FILE = ".last-answer.json";
@@ -46,7 +46,7 @@ if (args.length) {
 
 if (mode === "followup" && !question) {
   console.error('ERROR: followup needs a question, e.g.:');
-  console.error('   node describe.js followup "what do the red bars mean?"');
+  console.error('   node scripts/describe.js followup "what do the red bars mean?"');
   process.exit(1);
 }
 
@@ -64,7 +64,7 @@ const imagePath = imageArg ?? newestSnapshot();
 
 if (!imagePath || !fs.existsSync(imagePath)) {
   console.error("ERROR: no snapshot image found.");
-  console.error("   Run `node snapshot.js` first to decode one from a capture.");
+  console.error("   Run `node scripts/snapshot.js` first to decode one from a capture.");
   process.exit(1);
 }
 
@@ -78,7 +78,7 @@ if (mode === "followup") {
   }
   if (!previous) {
     console.error("ERROR: no previous answer to follow up on.");
-    console.error("   Run `node describe.js` or `node describe.js explain` first.");
+    console.error("   Run `node scripts/describe.js` or `node scripts/describe.js explain` first.");
     process.exit(1);
   }
   texts.push(`Your previous answer about this screen:\n\n${previous}\n\nFollow-up question: ${question}`);

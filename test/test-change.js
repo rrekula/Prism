@@ -2,11 +2,11 @@
 // ignore (recompression, a moving pointer) and what it should catch (an added
 // bullet, a scroll, a new slide). No network, no recordings.
 //
-//   node test-change.js
+//   node test/test-change.js
 
 import { spawnSync } from "child_process";
 import ffmpegPath from "ffmpeg-static";
-import { fingerprint, difference, createDetector } from "./change.js";
+import { fingerprint, difference, createDetector } from "../src/change.js";
 
 const CHANGED = 0.01;
 

@@ -1,11 +1,11 @@
 // Exchanges a Zoom OAuth authorization code for an access token.
 //
-// Usage:  node --env-file=.env zoom-auth.js <code-from-redirect-url>
+// Usage:  node --env-file=.env scripts/zoom-auth.js <code-from-redirect-url>
 //
 // The access token is saved to .tokens.json and used by start-rtms.js.
 
 import fs from "fs";
-import { warnIfEventsWontArrive } from "./scopes.js";
+import { warnIfEventsWontArrive } from "../src/scopes.js";
 
 const CLIENT_ID = process.env.ZM_RTMS_CLIENT;
 const CLIENT_SECRET = process.env.ZM_RTMS_SECRET;
@@ -22,7 +22,7 @@ const code = process.argv[2];
 
 if (!code) {
   console.error("ERROR: no authorization code given.");
-  console.error("Usage: node --env-file=.env zoom-auth.js <code>");
+  console.error("Usage: node --env-file=.env scripts/zoom-auth.js <code>");
   process.exit(1);
 }
 
@@ -67,4 +67,4 @@ console.log(`   Scopes granted: ${data.scope}`);
 warnIfEventsWontArrive(data.scope);
 console.log(`   Expires in: ${data.expires_in} seconds (about 1 hour)`);
 console.log("\nNext: start a Zoom meeting, then run:");
-console.log("   node --env-file=.env start-rtms.js <meetingId>");
+console.log("   node --env-file=.env scripts/start-rtms.js <meetingId>");

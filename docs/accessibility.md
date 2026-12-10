@@ -102,7 +102,7 @@ readable copy. Labels in words do the same job within the current design.
 
 ## Measurements
 
-`node test-change.js` measures the share of fingerprint cells that change on
+`node test/test-change.js` measures the share of fingerprint cells that change on
 synthetic 1280x720 screens:
 
 | Change | Cells changed | Counted |
@@ -113,7 +113,7 @@ synthetic 1280x720 screens:
 | Scrolled by one line | 3.47% | yes |
 | New slide | 22.40% | yes |
 
-`node test-colors.js` checks CIEDE2000 against three of Sharma's published
+`node test/test-colors.js` checks CIEDE2000 against three of Sharma's published
 test pairs (exact to four decimals), checks the simulation on pairs with known
 outcomes (red and green merge for deuteranopia, blue and purple for
 protanopia, blue and orange stay apart for all three), and checks that a
@@ -132,7 +132,7 @@ On the demo dashboard (`demo/color-dashboard.html`, rendered at 1280x720) the
 analysis finds green, red and amber, each over 4% of the screen, and flags
 green and red for deuteranopia.
 
-`node eval-changes.js captures/<file>.h264` replays a recorded share at one
+`node scripts/eval-changes.js captures/<file>.h264` replays a recorded share at one
 look every 2 seconds. On the two recordings made during development, a
 developer's desktop switching between windows with no color-coded content:
 

@@ -3,13 +3,13 @@
 // with ticket checking, to show that IDs a panel sends on its own count for
 // nothing.
 //
-//   node test-trust.js
+//   node test/test-trust.js
 
 import http from "http";
 import crypto from "crypto";
 import WebSocket from "ws";
-import { readAppContext, sealAppContext, createTickets, createSignatureCheck } from "./trust.js";
-import { createRelay } from "./relay.js";
+import { readAppContext, sealAppContext, createTickets, createSignatureCheck } from "../src/trust.js";
+import { createRelay } from "../src/relay.js";
 
 const SECRET = "client-secret-for-tests";
 const TOKEN = "webhook-token-for-tests";

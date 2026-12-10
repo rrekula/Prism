@@ -1,7 +1,7 @@
 // Starts RTMS for a live Zoom meeting via the Zoom REST API.
 //
-// Usage:  node --env-file=.env start-rtms.js <meetingId>
-//         node --env-file=.env start-rtms.js <meetingId> stop
+// Usage:  node --env-file=.env scripts/start-rtms.js <meetingId>
+//         node --env-file=.env scripts/start-rtms.js <meetingId> stop
 //
 // Requires .tokens.json (create it by running zoom-auth.js first).
 
@@ -12,7 +12,7 @@ const action = process.argv[3] === "stop" ? "stop" : "start";
 
 if (!meetingId) {
   console.error("ERROR: no meeting ID given.");
-  console.error("Usage: node --env-file=.env start-rtms.js <meetingId> [stop]");
+  console.error("Usage: node --env-file=.env scripts/start-rtms.js <meetingId> [stop]");
   process.exit(1);
 }
 

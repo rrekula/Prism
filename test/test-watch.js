@@ -2,7 +2,7 @@
 // who switched them on. Runs the real relay and watchers against a fake screen
 // and a fake model, looking every 100 ms, so nothing leaves this machine.
 //
-//   node test-watch.js
+//   node test/test-watch.js
 
 import http from "http";
 import { spawnSync } from "child_process";
@@ -11,8 +11,8 @@ import ffmpegPath from "ffmpeg-static";
 
 process.env.ZOOM_LENS_DAILY_LIMIT = "4";
 
-const { createRelay } = await import("./relay.js");
-const { createWatcher, NO_CHANGE } = await import("./watch.js");
+const { createRelay } = await import("../src/relay.js");
+const { createWatcher, NO_CHANGE } = await import("../src/watch.js");
 
 const PORT = 8096;
 

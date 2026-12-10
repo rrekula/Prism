@@ -1,12 +1,12 @@
 // Checks that old screen content is deleted from disk and nothing else is.
 //
-//   node test-retention.js
+//   node test/test-retention.js
 
 import fs from "fs";
 import os from "os";
 import path from "path";
 import { mock } from "node:test";
-import { sweep, hoursFrom, startRetention } from "./retention.js";
+import { sweep, hoursFrom, startRetention } from "../src/retention.js";
 
 const results = [];
 const check = (name, passed, detail) => {

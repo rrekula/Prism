@@ -3,10 +3,10 @@
   "version": "1.0.1",
   "type": "module",
   "description": "Prism, a participant-side AI assistant for Zoom meetings. See every screen clearly.",
-  "main": "index.js",
+  "main": "src/index.js",
   "scripts": {
-    "start": "node --env-file-if-exists=.env index.js",
-    "test": "node test-trust.js && node test-isolation.js && node test-ratelimit.js && node test-change.js && node test-colors.js && node test-watch.js && node test-retention.js && node test-host.js && node test-scopes.js && node test-logs.js && node test-model.js"
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "test": "node test/test-trust.js && node test/test-isolation.js && node test/test-ratelimit.js && node test/test-change.js && node test/test-colors.js && node test/test-watch.js && node test/test-retention.js && node test/test-host.js && node test/test-scopes.js && node test/test-logs.js && node test/test-model.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.123.0",

@@ -1,13 +1,13 @@
 // Swaps the saved refresh token for a new access token (they last an hour),
 // without going back through the browser.
 //
-//   node --env-file=.env refresh-token.js
+//   node --env-file=.env scripts/refresh-token.js
 //
 // Zoom rotates the refresh token on every use, so the file is written before
 // anything is printed; losing the new one means re-authorising in the browser.
 
 import fs from "fs";
-import { warnIfEventsWontArrive } from "./scopes.js";
+import { warnIfEventsWontArrive } from "../src/scopes.js";
 
 const TOKEN_FILE = ".tokens.json";
 
@@ -65,4 +65,4 @@ console.log(`   Scopes: ${data.scope}`);
 warnIfEventsWontArrive(data.scope);
 console.log(`   Valid for: ${Math.round(data.expires_in / 60)} minutes`);
 console.log("\nNow run:");
-console.log("   node --env-file=.env start-rtms.js <meetingId>");
+console.log("   node --env-file=.env scripts/start-rtms.js <meetingId>");

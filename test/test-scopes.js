@@ -2,14 +2,14 @@
 // so. Both scripts are run for real, in a temporary folder, with Zoom's token
 // endpoint replaced.
 //
-//   node test-scopes.js
+//   node test/test-scopes.js
 
 import fs from "fs";
 import os from "os";
 import path from "path";
 import { spawnSync } from "child_process";
 import { fileURLToPath } from "url";
-import { missingEventScopes } from "./scopes.js";
+import { missingEventScopes } from "../src/scopes.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const STARTED = "rtms:read:rtms_started";
@@ -30,7 +30,7 @@ function run(script, args, scope) {
   fs.writeFileSync(path.join(root, ".tokens.json"), JSON.stringify({ refresh_token: "old" }));
   const out = spawnSync(
     process.execPath,
-    ["--import", `data:text/javascript,${encodeURIComponent(stub)}`, path.join(HERE, script), ...args],
+    ["--import", `data:text/javascript,${encodeURIComponent(stub)}`, path.join(HERE, "../scripts", script), ...args],
     {
       cwd: root, encoding: "utf8",
       env: { PATH: process.env.PATH, ZM_RTMS_CLIENT: "c", ZM_RTMS_SECRET: "s", ZOOM_LENS_PUBLIC_URL: "https://example.test" },

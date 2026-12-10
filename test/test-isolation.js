@@ -3,12 +3,12 @@
 // screen sharing stubbed active, so isolation is tested on the path where
 // answers are accepted, not just refused. Exits non-zero on any failure.
 //
-//   node test-isolation.js
+//   node test/test-isolation.js
 
 import http from "http";
 import { WebSocketServer } from "ws";
 import WebSocket from "ws";
-import { createRelay } from "./relay.js";
+import { createRelay } from "../src/relay.js";
 
 const PORT = 8099;
 const QUIET = () => {};

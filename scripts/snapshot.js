@@ -1,9 +1,9 @@
 // Decodes a captured screen-share H.264 file into a still image.
 //
 // Usage:
-//   node snapshot.js                  # newest capture -> latest frame as JPEG
-//   node snapshot.js <file.h264>      # a specific capture
-//   node snapshot.js <file.h264> all  # every keyframe, as a numbered series
+//   node scripts/snapshot.js                  # newest capture -> latest frame as JPEG
+//   node scripts/snapshot.js <file.h264>      # a specific capture
+//   node scripts/snapshot.js <file.h264> all  # every keyframe, as a numbered series
 //
 import fs from "fs";
 import path from "path";

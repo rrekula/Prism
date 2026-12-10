@@ -18,5 +18,5 @@ docs
 *.MOV
 *.xlsx
 
-test-*.js
-eval-changes.js
+test
+scripts

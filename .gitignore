@@ -19,45 +19,14 @@ lib/linux-x64/*
 
 # only allow files where we want them
 *.js
-!index.js
 *.c
 *.py
 *.pyi
 
-# Prism. The rule above comes from the Zoom sample this project started
-# from and excludes every .js file except index.js, which would leave nearly
-# all of this project untracked. These are the application's own files.
-!relay.js
-!framebuffer.js
-!decode.js
-!describe.js
-!snapshot.js
-!start-rtms.js
-!zoom-auth.js
-!test-isolation.js
-!test-snapshot.js
-!test-answer.js
-!test-ratelimit.js
-!answer.js
-!screen.js
-!refresh-token.js
-!change.js
-!watch.js
-!eval-changes.js
-!test-change.js
-!test-watch.js
-!colors.js
-!test-colors.js
-!trust.js
-!test-trust.js
-!retention.js
-!test-retention.js
-!test-host.js
-!scopes.js
-!test-scopes.js
-!test-logs.js
-!model.js
-!test-model.js
+# Prism's own code. The *.js rule above comes from the Zoom sample.
+!src/*.js
+!scripts/*.js
+!test/*.js
 !public/*.js
 !site/*.js
 

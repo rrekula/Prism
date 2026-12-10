@@ -16,7 +16,7 @@ import { analyzeColors, summarize } from "./colors.js";
 import { readAppContext, createTickets, createSignatureCheck } from "./trust.js";
 import { startRetention, hoursFrom } from "./retention.js";
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC_DIR = fileURLToPath(new URL("../public", import.meta.url));
 
 const clients = new Map(); // streamId -> rtms.Client
 
@@ -325,7 +325,7 @@ function verifyHello(hello) {
   return who;
 }
 
-const PANEL_HTML = path.join(HERE, "public", "index.html");
+const PANEL_HTML = path.join(PUBLIC_DIR, "index.html");
 
 app.get(["/", "/index.html"], (req, res) => {
   const header = req.get("x-zoom-app-context");
@@ -343,7 +343,7 @@ app.get(["/", "/index.html"], (req, res) => {
 });
 
 // The rest of the panel (panel.js), served from the Marketplace Home URL.
-app.use(express.static(path.join(HERE, "public")));
+app.use(express.static(PUBLIC_DIR));
 
 // For the host's health check and for seeing whether Zoom is getting through.
 // Times only: no meeting, participant or count.

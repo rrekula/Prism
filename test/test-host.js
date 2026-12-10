@@ -2,14 +2,14 @@
 // everyone in that meeting, and that turning it off stops everything already
 // running there. Runs the real relay with a fake model and fake watchers.
 //
-//   node test-host.js
+//   node test/test-host.js
 
 import http from "http";
 import WebSocket from "ws";
 
 process.env.ZOOM_LENS_COOLDOWN_SECONDS = "0";
 
-const { createRelay } = await import("./relay.js");
+const { createRelay } = await import("../src/relay.js");
 
 const PORT = 8093;
 

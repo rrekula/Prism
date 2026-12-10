@@ -14,12 +14,12 @@ Zoom panel ← session-scoped WebSocket reply ← answer.js
 
 The backend uses Node.js, Express, the Zoom RTMS SDK, `ws`, `ffmpeg-static`, and ASU CreateAI or the Anthropic SDK. The panel uses the Zoom Apps SDK and plain JavaScript.
 
-- [`framebuffer.js`](framebuffer.js) retains H.264 parameter sets and video since a keyframe, because an arbitrary video chunk cannot be decoded as a standalone image.
-- [`decode.js`](decode.js) decodes the buffered clip on demand and reads its last JPEG frame. Temporary decoding files are removed afterward.
-- [`answer.js`](answer.js) sends the image with a mode-specific prompt. Follow-ups include the session's previous answer and a fresh screen image.
-- [`relay.js`](relay.js) tracks pending requests per connection and sends each answer back to that connection. It also maintains an in-memory cooldown and request allowance keyed by the supplied meeting and participant IDs.
-- [`index.js`](index.js) serves the panel, receives webhooks, and manages RTMS clients and buffers. [`public/`](public/) contains the panel; [`site/`](site/) is the separate project website.
-- [`watch.js`](watch.js), [`change.js`](change.js), and [`colors.js`](colors.js) run the accessibility modes described below.
+- [`framebuffer.js`](src/framebuffer.js) retains H.264 parameter sets and video since a keyframe, because an arbitrary video chunk cannot be decoded as a standalone image.
+- [`decode.js`](src/decode.js) decodes the buffered clip on demand and reads its last JPEG frame. Temporary decoding files are removed afterward.
+- [`answer.js`](src/answer.js) sends the image with a mode-specific prompt. Follow-ups include the session's previous answer and a fresh screen image.
+- [`relay.js`](src/relay.js) tracks pending requests per connection and sends each answer back to that connection. It also maintains an in-memory cooldown and request allowance keyed by the supplied meeting and participant IDs.
+- [`index.js`](src/index.js) serves the panel, receives webhooks, and manages RTMS clients and buffers. [`public/`](public/) contains the panel; [`site/`](site/) is the separate project website.
+- [`watch.js`](src/watch.js), [`change.js`](src/change.js), and [`colors.js`](src/colors.js) run the accessibility modes described below.
 
 This repository builds on Zoom's RTMS JavaScript quickstart; the attribution is retained in [`LICENSE`](LICENSE).
 
@@ -66,28 +66,28 @@ All three are off by default, and fallback answers carry a source note. Saved re
 These scripts start their own relay and do not call the model:
 
 ```bash
-node test-isolation.js
-node test-ratelimit.js
-node test-trust.js    # app context, tickets, and webhook signatures
-node test-change.js   # change detection on synthetic screens
-node test-colors.js   # color analysis against published values and synthetic screens
-node test-watch.js    # both modes reach only the participants who turned them on
-node test-retention.js # old screen content is deleted from disk, nothing else
+node test/test-isolation.js
+node test/test-ratelimit.js
+node test/test-trust.js    # app context, tickets, and webhook signatures
+node test/test-change.js   # change detection on synthetic screens
+node test/test-colors.js   # color analysis against published values and synthetic screens
+node test/test-watch.js    # both modes reach only the participants who turned them on
+node test/test-retention.js # old screen content is deleted from disk, nothing else
 ```
 
 The remaining checks need external inputs:
 
 ```bash
-node test-snapshot.js captures/example.h264  # supply a recording; writes test snapshots
-node --env-file=.env test-answer.js describe  # running server, usable screen source, API key
-node eval-changes.js captures/example.h264  # replays a recording through change detection and Color Assist
+node test/test-snapshot.js captures/example.h264  # supply a recording; writes test snapshots
+node --env-file=.env test/test-answer.js describe  # running server, usable screen source, API key
+node scripts/eval-changes.js captures/example.h264  # replays a recording through change detection and Color Assist
 ```
 
 `test-answer.js` identifies itself as `test-meeting==`, so a normal live meeting does not automatically supply its input. Use a controlled fallback for that script. It makes a real model request. The timings shown in the panel are estimates, not latency benchmarks. There is no automated evaluation of answer accuracy.
 
 ## Current boundaries
 
-Who is asking comes from Zoom's encrypted app context, checked when Zoom loads the panel and turned into a random ticket the panel presents; IDs the panel sends on its own are ignored. Tickets are bearer tokens held in memory for up to 12 hours, so a server restart means reopening the panel. Webhook requests, the URL-validation challenge included, must carry a valid Zoom signature, be under five minutes old, and not be replays. [`trust.js`](trust.js) holds both checks and [`test-trust.js`](test-trust.js) tests them.
+Who is asking comes from Zoom's encrypted app context, checked when Zoom loads the panel and turned into a random ticket the panel presents; IDs the panel sends on its own are ignored. Tickets are bearer tokens held in memory for up to 12 hours, so a server restart means reopening the panel. Webhook requests, the URL-validation challenge included, must carry a valid Zoom signature, be under five minutes old, and not be replays. [`trust.js`](src/trust.js) holds both checks and [`test-trust.js`](test/test-trust.js) tests them.
 
 Images and questions are sent to Anthropic without redaction, and with an accessibility mode on, so is a still each time the screen changes (up to one every 10 seconds; Color Assist only when its analysis finds colors that could be confused). Transcripts, questions, and participant names are not logged; the log records request modes and question lengths. Screen-share video is written to `captures/` only with `ZOOM_LENS_SAVE_CAPTURES=1`, and saved recordings are deleted after 24 hours by default. The [privacy notes](docs/privacy.md) describe what is and isn't protected.
 

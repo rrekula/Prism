@@ -3,7 +3,7 @@
 // Runs the real relay on a throwaway server with a short cooldown, so the test
 // takes seconds rather than minutes.
 //
-//   node test-ratelimit.js
+//   node test/test-ratelimit.js
 
 import http from "http";
 import WebSocket from "ws";
@@ -11,7 +11,7 @@ import WebSocket from "ws";
 process.env.ZOOM_LENS_COOLDOWN_SECONDS = "2";
 process.env.ZOOM_LENS_DAILY_LIMIT = "3";
 
-const { createRelay } = await import("./relay.js");
+const { createRelay } = await import("../src/relay.js");
 
 const PORT = 8098;
 const server = http.createServer();

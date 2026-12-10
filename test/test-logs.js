@@ -1,7 +1,7 @@
 // Checks that the server's log holds what the privacy policy says it does, by
 // running the real server with made-up credentials and reading what it prints.
 //
-//   node test-logs.js
+//   node test/test-logs.js
 
 import crypto from "crypto";
 import fs from "fs";
@@ -47,7 +47,7 @@ console.log("  Prism, what the server writes to its log");
 console.log("-".repeat(70) + "\n");
 
 const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "prism-logs-test-"));
-const server = spawn(process.execPath, [path.join(HERE, "index.js")], {
+const server = spawn(process.execPath, [path.join(HERE, "../src/index.js")], {
   cwd,
   env: {
     PATH: process.env.PATH, HOME: process.env.HOME, PORT: String(PORT), ZM_RTMS_CLIENT: "c",

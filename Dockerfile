@@ -6,10 +6,10 @@ FROM node:22-trixie-slim
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
-COPY *.js ./
+COPY src ./src
 COPY public ./public
 
 ENV NODE_ENV=production
 EXPOSE 8080
 USER node
-CMD ["node", "index.js"]
+CMD ["node", "src/index.js"]

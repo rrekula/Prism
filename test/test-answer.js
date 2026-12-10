@@ -6,17 +6,17 @@
 // issued for a Zoom app context, so this seals one with the app's own secret,
 // as Zoom would, and loads the panel with it first.
 //
-//   node --env-file=.env test-answer.js [describe|explain]
+//   node --env-file=.env test/test-answer.js [describe|explain]
 
 import WebSocket from "ws";
-import { sealAppContext } from "./trust.js";
+import { sealAppContext } from "../src/trust.js";
 
 const mode = process.argv[2] || "describe";
 const PORT = Number(process.env.ZM_RTMS_PORT || process.env.PORT) || 8080;
 const MEETING = "test-meeting==";
 
 if (!process.env.ZM_RTMS_SECRET) {
-  console.log("\n  ZM_RTMS_SECRET isn't set. Run with: node --env-file=.env test-answer.js\n");
+  console.log("\n  ZM_RTMS_SECRET isn't set. Run with: node --env-file=.env test/test-answer.js\n");
   process.exit(1);
 }
 

@@ -1,7 +1,7 @@
 // Checks the CreateAI request against a local stand-in for the gateway: what
 // is sent, how answers and failures come back, and that the key never leaks.
 //
-//   node test-model.js
+//   node test/test-model.js
 
 import http from "http";
 
@@ -12,7 +12,7 @@ process.env.CREATEAI_API_KEY = KEY;
 process.env.CREATEAI_BASE_URL = `http://127.0.0.1:${PORT}/v1/`;
 process.env.VISION_MODEL = "aws/claude5_5_sonnet";
 
-const { complete, explainFailure, provider } = await import("./model.js");
+const { complete, explainFailure, provider } = await import("../src/model.js");
 
 const results = [];
 const check = (name, passed, detail) => {

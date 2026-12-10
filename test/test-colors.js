@@ -2,11 +2,11 @@
 // against published values, the deficiency simulation on pairs whose outcome is
 // well known, and the warning gate on synthetic 1280x720 screens.
 //
-//   node test-colors.js
+//   node test/test-colors.js
 
 import { spawnSync } from "child_process";
 import ffmpegPath from "ffmpeg-static";
-import { analyzeColors, deltaE, lab, simulate, linearFromHex, DEFICIENCIES } from "./colors.js";
+import { analyzeColors, deltaE, lab, simulate, linearFromHex, DEFICIENCIES } from "../src/colors.js";
 
 const results = [];
 const check = (name, passed, detail) => {

@@ -1,8 +1,8 @@
 // Replays a recorded screen share through the change detector, as the watcher
 // would see it live, and reports when it would have described the screen.
 //
-//   node eval-changes.js captures/<file>.h264
-//   node eval-changes.js captures/<file>.h264 --labels labels.json
+//   node scripts/eval-changes.js captures/<file>.h264
+//   node scripts/eval-changes.js captures/<file>.h264 --labels labels.json
 //
 // Samples are saved to a temporary folder (printed at the end) so they can be
 // looked through and labelled. Not next to the project: a synced Desktop would
@@ -18,8 +18,8 @@ import path from "path";
 import os from "os";
 import { spawn } from "child_process";
 import ffmpegPath from "ffmpeg-static";
-import { fingerprint, difference, createDetector } from "./change.js";
-import { analyzeColors } from "./colors.js";
+import { fingerprint, difference, createDetector } from "../src/change.js";
+import { analyzeColors } from "../src/colors.js";
 
 const args = process.argv.slice(2);
 const file = args.find((a) => !a.startsWith("--"));
@@ -29,7 +29,7 @@ const opt = (name, fallback) => {
 };
 
 if (!file) {
-  console.error("usage: node eval-changes.js <capture.h264> [--every 2] [--fps 5] [--gap 10] [--labels file.json]");
+  console.error("usage: node scripts/eval-changes.js <capture.h264> [--every 2] [--fps 5] [--gap 10] [--labels file.json]");
   process.exit(1);
 }
 
