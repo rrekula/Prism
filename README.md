@@ -32,7 +32,7 @@ Answers can be wrong, especially with small text or dense charts, so check anyth
 You need Node.js 22.9 or later on an Apple silicon Mac or x64 Linux, a Zoom Marketplace app, and an ASU CreateAI token or an Anthropic API key.
 
 ```bash
-git clone https://github.com/richithareddyy/Prism.git
+git clone https://github.com/rrekula/Prism.git
 cd Prism
 npm ci
 npm test
